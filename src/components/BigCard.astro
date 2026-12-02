@@ -5,7 +5,7 @@ const { img, imgText, emne, titel, text, buttonText, buttonText2 } = Astro.props
 ---
 
 <section class="container">
-  <div class="flex gap-xxl">
+  <div class="card flex gap-xxl">
     <div class="img">
       <Image src={img} alt={imgText} class="rounded-xl" />
     </div>
@@ -45,7 +45,7 @@ const { img, imgText, emne, titel, text, buttonText, buttonText2 } = Astro.props
     justify-content: center;
   }
 
-  .container div > * {
+  .card > * {
     flex: 1;
     min-width: 0;
   }
@@ -61,7 +61,7 @@ const { img, imgText, emne, titel, text, buttonText, buttonText2 } = Astro.props
   }
 
   @media (max-width: 759px) {
-    .container div {
+    .card {
       flex-direction: column;
     }
   }
