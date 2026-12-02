@@ -5,8 +5,6 @@ import logo from "../assets/svg/logo.svg";
 
 <footer class="footer">
   <div class="container">
-    
-    
     <div class="col-brand">
       <div class="logo-wrap">
         <img src={logo.src} alt="KAPPA BAR" class="logo" />
@@ -15,15 +13,12 @@ import logo from "../assets/svg/logo.svg";
 
       <div class="newsletter">
         <h3>TILMELD NYHEDSBREV</h3>
-        <p>
-          Tilmeld dig KAPPA BARs nyhedsbrev, og få de seneste nyheder direkte i din indbakke. Vi holder dig opdateret om kommende events, gode tilbud, nye spiloplevelser og alt det, der sker hos KAPPA BAR.
-        </p>
+        <p>Tilmeld dig KAPPA BARs nyhedsbrev, og få de seneste nyheder direkte i din indbakke. Vi holder dig opdateret om kommende events, gode tilbud, nye spiloplevelser og alt det, der sker hos KAPPA BAR.</p>
 
         <NewsletterForm idPrefix="footer-newsletter" />
       </div>
     </div>
 
-    
     <div class="col-info">
       <div class="block">
         <h3>ÅBNINGSTIDER</h3>
@@ -41,29 +36,31 @@ import logo from "../assets/svg/logo.svg";
       <div class="block">
         <h3>KONTAKT</h3>
         <p>
-          Tlf.: <a href="tel:+4553731337">+4553731337</a><br />
+          Tlf.: <a href="tel:+4553731337">+4553731337</a>
+          <br />
           E-mail: <a href="mailto:info@kappabar.dk">info@kappabar.dk</a>
         </p>
         <p class="address">
-          Rådhusstræde 4A,<br />
+          Rådhusstræde 4A,
+          <br />
           1466 København
         </p>
 
         <div class="socials">
           <a href="#" aria-label="Instagram" class="social-box">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="2" y="2" width="20" height="20" rx="5" />
               <circle cx="12" cy="12" r="4" />
               <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
             </svg>
           </a>
           <a href="#" aria-label="Facebook" class="social-box">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
               <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
             </svg>
           </a>
           <a href="#" aria-label="TikTok" class="social-box">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
               <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" />
             </svg>
           </a>
@@ -71,21 +68,53 @@ import logo from "../assets/svg/logo.svg";
       </div>
     </div>
 
-    
-    <div class="col-nav">
-      <h3>NAVIGATION</h3>
-      <ul>
-        <li><a href="/aktiviteter">Aktiviteter</a></li>
-        <li><a href="/events">Events</a></li>
-        <li><a href="/gruppearrangementer">Gruppearrangementer</a></li>
-        <li><a href="/om-os">Om os</a></li>
-        <li><a href="/book-bord">Book bord</a></li>
-        <li><a href="/menu">Se menu</a></li>
-        <li><a href="/kontakt">Kontakt</a></li>
-        <li><a href="/job">Job</a></li>
-      </ul>
-    </div>
+    <div class="col-info">
+      <div class="block">
+        <h3>NAVIGATION</h3>
+        <ul>
+          <li>
+            <a href="/aktiviteter">Aktiviteter</a>
+          </li>
+          <li>
+            <a href="/events">Events</a>
+          </li>
+          <li>
+            <a href="/gruppearrangementer">Gruppearrangementer</a>
+          </li>
+          <li>
+            <a href="/om-os">Om os</a>
+          </li>
+          <li>
+            <a href="/book-bord">Book bord</a>
+          </li>
+          <li>
+            <a href="/menu">Se menu</a>
+          </li>
+          <li>
+            <a href="/kontakt">Kontakt</a>
+          </li>
+          <li>
+            <a href="/job">Job</a>
+          </li>
+        </ul>
+      </div>
 
+      <div class="block">
+        <h3>KAPPA APP</h3>
+        <div class="flex gap-md socials">
+          <a href="#" aria-label="Appstore" class="social-box">
+            <svg width="44" height="44" viewBox="0 0 60 60" fill="currentColor">
+              <path d="M17.4918 46.7602L16.338 48.5545C15.9439 49.2199 15.3017 49.7041 14.5507 49.902C13.7997 50.0999 13.0005 49.9956 12.3264 49.6116C11.9935 49.4239 11.7013 49.1725 11.4668 48.8718C11.2323 48.5711 11.0602 48.2272 10.9604 47.86C10.8606 47.4928 10.835 47.1095 10.8853 46.7324C10.9355 46.3553 11.0605 45.9918 11.2531 45.6631L11.9833 44.6002C12.2651 44.2041 12.957 43.5184 14.3408 43.6479C14.3408 43.6479 17.5992 43.9964 17.8349 45.6631C17.8349 45.6631 17.8675 46.2117 17.4918 46.7602ZM50.0637 35.088H43.1349C42.6634 35.0575 42.4583 34.8918 42.3759 34.7946L42.3721 34.7851L35.75 24.1186C35.0217 23.0214 33.864 25.8271 33.864 25.8271C32.4821 28.9547 34.0595 32.5109 34.6115 33.5851L43.662 48.5507C44.0561 49.2161 44.6983 49.7003 45.4493 49.8982C46.2003 50.0961 46.9995 49.9918 47.6736 49.6078C48.0065 49.4201 48.2987 49.1687 48.5332 48.868C48.7677 48.5673 48.9398 48.2234 49.0396 47.8562C49.1394 47.489 49.165 47.1057 49.1147 46.7286C49.0645 46.3515 48.9395 45.988 48.7469 45.6593L46.1728 41.2669C46.123 41.1603 46.0348 40.8727 46.5638 40.8708H50.0637C51.6852 40.8708 53 39.5755 53 37.9794C53 36.3832 51.6852 35.088 50.0637 35.088ZM33.381 39.0194C33.381 39.0194 33.7509 40.8708 32.3192 40.8708H9.93633C8.31483 40.8708 7 39.5755 7 37.9794C7 36.3832 8.31483 35.088 9.93633 35.088H16.5201C17.5838 35.027 17.8349 34.4232 17.8349 34.4232L17.8407 34.427L26.435 19.772C26.4827 19.6801 26.5076 19.5782 26.5076 19.4748C26.5076 19.3714 26.4827 19.2695 26.435 19.1777L23.5983 14.3377C23.4058 14.009 23.2808 13.6455 23.2305 13.2684C23.1803 12.8913 23.2058 12.508 23.3056 12.1408C23.4055 11.7736 23.5776 11.4297 23.8121 11.129C24.0466 10.8283 24.3387 10.5769 24.6717 10.3892C25.3459 10.0047 26.1456 9.89998 26.8971 10.0979C27.6485 10.2958 28.2911 10.7804 28.6852 11.4463L30 13.692L31.3129 11.4501C31.707 10.7847 32.3492 10.3005 33.1002 10.1026C33.8512 9.90472 34.6504 10.0091 35.3245 10.393C35.6576 10.5805 35.95 10.8319 36.1846 11.1325C36.4193 11.4331 36.5916 11.7769 36.6916 12.1442C36.7916 12.5114 36.8173 12.8947 36.7672 13.2719C36.7171 13.6491 36.5922 14.0127 36.3997 14.3415L24.4417 34.7356C24.3899 34.8594 24.3746 35.0537 24.7637 35.088H28.6852C28.6852 35.088 32.8175 35.2213 33.381 39.0194Z" />
+            </svg>
+          </a>
+          <a href="#" aria-label="TikTok" class="social-box">
+            <svg width="38" height="38" viewBox="6 6 48 48" fill="currentColor">
+              <path d="M18.2408 11.0167L40.0746 23.5933L35.3947 28.2817L18.2408 11.0167ZM13.7173 10L33.7594 30L13.719 50C13.191 49.7696 12.7447 49.3851 12.4384 48.8965C12.132 48.408 11.98 47.8382 12.0021 47.2617V47.2667V12.735L12.0004 12.6267C12.0004 11.4583 12.6992 10.4533 13.7007 10.0083L13.7173 10ZM46.8606 27.6567C47.5494 28.1683 47.9902 28.9817 47.9902 29.8967L47.9886 30.005V30C48.0306 30.4471 47.9563 30.8975 47.7729 31.3073C47.5895 31.7171 47.3033 32.0723 46.9421 32.3383L46.9355 32.3433L42.2556 34.9983L37.1881 30L42.2573 24.9217L46.8606 27.6567ZM18.2408 48.9833L35.3964 31.7183L40.0762 36.4067L18.2408 48.9833Z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
   </div>
 
   <p class="copyright">© KAPPA BAR 2026</p>
@@ -131,7 +160,6 @@ import logo from "../assets/svg/logo.svg";
     text-decoration: underline;
   }
 
- 
   .col-brand {
     max-width: 380px;
     width: 100%;
@@ -157,7 +185,6 @@ import logo from "../assets/svg/logo.svg";
     margin: 0 0 18px;
   }
 
-  
   .col-info,
   .col-nav {
     text-align: center;
@@ -202,7 +229,6 @@ import logo from "../assets/svg/logo.svg";
     margin: 56px 0 0;
   }
 
-  
   @media (min-width: 960px) {
     .footer {
       padding: 72px 48px 28px;
@@ -222,6 +248,12 @@ import logo from "../assets/svg/logo.svg";
     .col-info,
     .col-nav {
       text-align: left;
+    }
+
+    .col-info .block:first-child{
+      min-height: 300px;
+    } {
+      
     }
 
     .socials {
