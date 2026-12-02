@@ -1,11 +1,12 @@
 ---
 import NavCard from "./NavCard.astro";
 import Button from "./buttons.astro";
+import Burger from "./Burger.astro";
 ---
 
 <header>
   <div class="top-bar flex justify-between">
-    <a href="#">
+    <a class="logo" href="#">
       <svg width="125" height="54" viewBox="0 0 125 54" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g clip-path="url(#clip0_637_13159)">
           <path d="M114.395 40.5031C119.232 40.5031 123.154 36.5508 123.154 31.6754C123.154 26.8 119.232 22.8477 114.395 22.8477C109.557 22.8477 105.636 26.8 105.636 31.6754C105.636 36.5508 109.557 40.5031 114.395 40.5031Z" fill="#7B4BFF" />
@@ -51,11 +52,45 @@ import Button from "./buttons.astro";
         </defs>
       </svg>
     </a>
-    <Button variant="secondary" href="#">
-      Book bord
-    </Button>
+    <div class="top-actions flex gap-md">
+      <div class="book-top">
+        <Button variant="secondary" href="#">
+          Book bord
+        </Button>
+      </div>
+
+      <Burger>
+        <ul class="flex flex-col gap-lg">
+          <li>
+            <a class="text-decoration-none headline-md" href="#">
+              Aktiviteter
+            </a>
+          </li>
+          <li>
+            <a class="text-decoration-none headline-md" href="#">
+              Events
+            </a>
+          </li>
+          <li>
+            <a class="text-decoration-none headline-md" href="#">
+              Menu
+            </a>
+          </li>
+          <li>
+            <a class="text-decoration-none headline-md" href="#">
+              Om os
+            </a>
+          </li>
+        </ul>
+        <div class="book-mobile">
+          <Button variant="secondary" href="#">
+            Book bord
+          </Button>
+        </div>
+      </Burger>
+    </div>
   </div>
-  <nav class="relative">
+  <nav class="desktop-nav relative">
     <ul class="flex flex-col gap-lg absolute">
       <li class="aktiviteter relative">
         <a class="text-decoration-none" href="#">
@@ -133,24 +168,138 @@ import Button from "./buttons.astro";
     pointer-events: none;
   }
   .top-bar {
+    position: relative;
+    z-index: 2;
     margin: var(--space-16);
     margin-bottom: var(--space-40);
     pointer-events: auto;
   }
 
-  ul {
-    left: -250px;
-    pointer-events: auto;
+  .desktop-nav {
+    display: none;
   }
 
-  li {
-    position: relative;
-    left: 0;
-    transition: left 0.3s ease;
+  .logo {
+    z-index: 2;
   }
 
-  li:hover,
-  li:focus-within {
-    left: 246px;
+  .logo:global(path) {
+    transition: fill 0.3s ease;
+  }
+
+  header:global(.is-light) .logo :global(path) {
+    fill: var(--color-base-white);
+  }
+
+  /* Knappen "Book bord" (secondary) */
+  header:global(.is-light) .top-actions :global(.btn.secondary .label) {
+    background: var(--color-base-white);
+    color: var(--color-violet-500);
+  }
+
+  header:global(.is-light) .top-actions :global(.btn.secondary .label::before) {
+    background: var(--color-violet-500);
+  }
+
+  header:global(.is-light) .top-actions :global(.btn.secondary:hover .label),
+  header:global(.is-light) .top-actions :global(.btn.secondary:focus-visible .label) {
+    color: var(--color-base-white);
+  }
+
+  /* Burger */
+  header:global(.is-light) .top-actions :global(.burger) {
+    background: var(--color-base-white);
+  }
+
+  header:global(.is-light) .top-actions :global(.bar) {
+    background: var(--color-violet-500);
+  }
+
+  @media (min-width: 1024px) {
+    .desktop-nav {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    ul {
+      left: -250px;
+      pointer-events: auto;
+    }
+
+    li {
+      position: relative;
+      left: 0;
+      transition: left 0.3s ease;
+    }
+
+    li:hover,
+    li:focus-within {
+      left: 246px;
+    }
+  }
+
+  .book-mobile {
+    margin-top: var(--space-40);
+  }
+
+  /* Mobil: knappen ligger i menuen */
+  @media (max-width: 559px) {
+    .book-top {
+      display: none;
+    }
+  }
+
+  /* Tablet og desktop: knappen ligger i top-baren */
+  @media (min-width: 560px) {
+    .book-mobile {
+      display: none;
+    }
   }
 </style>
+
+<script>
+  const header = document.querySelector<HTMLElement>("header");
+  const bar = header?.querySelector<HTMLElement>(".top-bar");
+  const sections = document.querySelectorAll<HTMLElement>("[data-purple]");
+
+  let menuOpen = false;
+  let overPurple = false;
+
+  function render() {
+    header?.classList.toggle("is-light", menuOpen || overPurple);
+  }
+
+  function checkSections() {
+    const y = bar ? bar.getBoundingClientRect().top + bar.offsetHeight / 2 : 40;
+    overPurple = false;
+    sections.forEach((s) => {
+      const r = s.getBoundingClientRect();
+      if (r.top <= y && r.bottom >= y) overPurple = true;
+    });
+    render();
+  }
+
+  // burgermenuen
+  document.addEventListener("menu-toggle", (e) => {
+    menuOpen = (e as CustomEvent<{ open: boolean }>).detail.open;
+    render();
+  });
+
+  // scroll over lilla sektioner
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      checkSections();
+      ticking = false;
+    });
+  }
+
+  checkSections();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+</script>
