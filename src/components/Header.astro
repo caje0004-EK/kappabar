@@ -258,18 +258,33 @@ import Burger from "./Burger.astro";
       display: none;
     }
   }
+
+  .top-bar {
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  header:global(.is-hidden) .top-bar {
+    opacity: 0;
+    transform: translateY(-16px);
+    pointer-events: none;
+  }
 </style>
 
 <script>
   const header = document.querySelector<HTMLElement>("header");
   const bar = header?.querySelector<HTMLElement>(".top-bar");
   const sections = document.querySelectorAll<HTMLElement>("[data-purple]");
+  const hero = document.querySelector<HTMLElement>("[data-hero]");
 
   let menuOpen = false;
   let overPurple = false;
+  let overHero = false;
 
   function render() {
     header?.classList.toggle("is-light", menuOpen || overPurple);
+    header?.classList.toggle("is-hidden", overHero && !menuOpen);
   }
 
   function checkSections() {
@@ -279,6 +294,10 @@ import Burger from "./Burger.astro";
       const r = s.getBoundingClientRect();
       if (r.top <= y && r.bottom >= y) overPurple = true;
     });
+    if (hero) {
+      const r = hero.getBoundingClientRect();
+      overHero = r.top <= y && r.bottom >= y;
+    }
     render();
   }
 
