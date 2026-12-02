@@ -1,200 +1,226 @@
+
 ---
-import EventCardStack from "./EventCardStack.astro";
 import EventsBackground from "../assets/svg/pixelBg.svg?raw";
 import Button from "../components/buttons.astro";
+import EventImg from "../assets/img/Event-img.jpg";
 ---
 
-<div class="events-container">
-  <div class="events-background" aria-hidden="true" set:html={EventsBackground} />
+<section class="events-container">
 
-  <div class="events-text">
-    <h2>EVENTS</h2>
-    <p>Hos Kappa Bar gør vi os umage med at holde stemningen i top med et unikt udvalg af sjove koncepter og udfordringer.</p>
-    <p>Hver uge stabler vi særlige events på benene, hvor du kan deltage i klassiske pubquizzes og brætspilsaftener – eller step up med vores e-sportsturneringer og temaaftener, som er perfekte til at dyste med dine venner.</p>
+  <div
+    class="events-background"
+    aria-hidden="true"
+    set:html={EventsBackground}
+  />
+
+  <div class="card flex gap-xxl">
+
+    <div class="content col-content-center">
+      <div>
+        <h1 class="display-md text-primary">EVENTS</h1>
+      </div>
+
+      <p class="text-primary">
+        Hos Kappa Bar gør vi os umage med at holde stemningen i top
+        med et unikt udvalg af sjove koncepter og udfordringer.
+      </p>
+
+      <p class="text-primary">
+        Hver uge stabler vi særlige events på benene, hvor du kan
+        deltage i klassiske pubquizzes og brætspilsaftener – eller
+        step up med vores e-sportsturneringer og temaaftener, som
+        er perfekte til at dyste med dine venner.
+      </p>
+
+      <div class="buttons">
+        <Button variant="tertiary" size="medium" href="/events">
+          Se events
+        </Button>
+      </div>
+    </div>
+
+    <div class="img">
+      <img src={EventImg.src} alt="Events hos Kappa Bar" />
+    </div>
+
   </div>
-
-  <div class="events-cards">
-    <EventCardStack />
-  </div>
-
-  <Button variant="tertiary" href="/om-os">
-    Se events
-  </Button>
-</div>
+</section>
 
 <style>
-  /* =========================
-     MOBILE FIRST
-  ========================= */
+  /* SECTION */
 
-  .events-container {
+  section {
     position: relative;
     isolation: isolate;
+    box-sizing: border-box;
     width: 100%;
-    margin: 0 auto;
-    padding: 50px 5%;
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "text"
-      "button"
-      "cards";
-    gap: 20px;
+    gap: var(--space-72);
+    place-self: center;
+    margin: 3rem auto 4rem;
   }
+
+  /* BACKGROUND */
 
   .events-background {
     display: none;
   }
 
-  /* TEKST */
+  /* CARD */
 
-  .events-text {
-    grid-area: text;
-    text-align: left;
-  }
-
-  .events-text h2 {
-    color: white;
-    font-size: clamp(48px, 8vw, 64px);
-    text-align: center;
-    margin-bottom: 25px;
-  }
-
-  .events-text p {
-    color: white;
-    line-height: 1.5;
-    margin-bottom: 20px;
-  }
-
-  /* EVENTKORT */
-
-  .events-cards {
-    grid-area: cards;
-    width: 100%;
+  .card > * {
+    flex: 1;
     min-width: 0;
   }
 
-  /* KNAP */
+  /* CONTENT */
 
-  :global(.btn.tertiary) {
-    grid-area: button;
-    justify-self: start;
-    align-self: start;
-    display: inline-block;
-    margin-top: 0;
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    justify-content: center;
   }
 
-  /*TABLET*/
+  .content h1 {
+    margin: 0;
+  }
+
+  .content p {
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* IMAGE */
+
+  .img {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+  }
+
+  .img :global(img) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* BUTTONS */
+
+  .buttons {
+    display: flex;
+    gap: var(--space-16);
+    flex-direction: column;
+    max-width: max-content;
+  }
+
+  /* TABLET */
 
   @media (min-width: 760px) {
-    .events-container {
-      max-width: 750px;
-      padding: 70px 5%;
-      gap: 20px;
+    section {
+      width: 94%;
+      max-width: 1100px;
+      padding: 60px 4%;
     }
 
-    .events-text {
-      text-align: center;
-    }
-
-    .events-text h2 {
-      font-size: 60px;
-    }
-
-    .events-text p {
-      text-align: left;
-    }
-
-    .events-cards {
-      width: 85%;
-      margin: 0 auto;
+    .card {
+      align-items: center;
+      gap: var(--space-32);
     }
   }
 
-  /*DESKTOP*/
+  /* DESKTOP */
 
   @media (min-width: 1024px) {
-    .events-container {
-      position: relative;
-      isolation: isolate;
-      width: 70%;
+    section {
       max-width: 1400px;
-      min-height: 650px;
-      margin: 0 auto;
-      padding: 80px 0;
-      display: grid;
-      grid-template-columns: 0.8fr 1.2fr;
-      grid-template-areas:
-        "text cards"
-        "button cards";
-      column-gap: 50px;
-      row-gap: 5px;
-      align-items: center;
+      width: 90%;
+      padding: 80px 5%;
+      min-height: 550px;
     }
 
-    /* BAGGRUND */
+    .card {
+      align-items: center;
+      gap: var(--space-xxl);
+    }
+
+    /* TEXT */
+
+    .content {
+      max-width: 85%;
+    }
+
+    .content p {
+      max-width: 82%;
+    }
+
+    /* IMAGE */
+
+    .img {
+      transform: scale(0.80);
+      transform-origin: center;
+    }
+
+    /* PIXEL BACKGROUND */
 
     .events-background {
       display: block;
       position: absolute;
       z-index: -1;
       width: 100vw;
-      height: calc(100% + 100px);
+      height: calc(100% + 140px);
       left: 50%;
-      top: -61px;
+      top: -70px;
       transform: translateX(-50%);
       pointer-events: none;
+      overflow: hidden;
     }
 
     .events-background :global(svg) {
       display: block;
       width: 100%;
       height: 100%;
-      overflow: visible; /* så pixels ikke klippes, mens de falder ind */
+      overflow: visible;
     }
 
     .events-background :global(rect.px) {
       will-change: transform, opacity;
     }
+  }
 
-    /* TEKST */
+  /* MOBILE */
 
-    .events-text {
-      grid-area: text;
-      text-align: left;
-      align-self: end;
+  @media (max-width: 759px) {
+    section {
+      width: 88%;
+      padding: 30px 5%;
     }
 
-    .events-text h2 {
-      text-align: left;
-      font-size: clamp(50px, 4vw, 76px);
-      margin-bottom: 20px;
-      padding-top: 20px;
+    .events-background {
+      display: none;
     }
 
-    .events-text p {
-      text-align: left;
-      line-height: 1.5;
-      margin-bottom: 10px;
+    .card {
+      flex-direction: column;
+      gap: var(--space-24);
     }
 
-    /* EVENTKORT */
+    .content {
+      gap: var(--space-16);
+    }
 
-    .events-cards {
-      grid-area: cards;
+    .img {
       width: 100%;
-      max-width: 800px;
-      min-width: 0;
+      transform: none;
     }
 
-    /* KNAP */
-
-    :global(.btn.tertiary) {
-      grid-area: button;
-      justify-self: start;
-      align-self: start;
+    .img :global(img) {
+      width: 100%;
+      height: auto;
+      display: block;
     }
   }
+
+  /* REDUCED MOTION */
 
   @media (prefers-reduced-motion: reduce) {
     .events-background :global(rect.px) {
@@ -203,6 +229,11 @@ import Button from "../components/buttons.astro";
     }
   }
 </style>
+
+
+
+
+
 
 <script>
   const container = document.querySelector<HTMLElement>(".events-container");
