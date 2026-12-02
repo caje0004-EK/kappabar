@@ -324,8 +324,7 @@ import PixelBackgroundResponsive from "../assets/svg/pixelBg-responsive.svg?raw"
     const section = wrap.closest<HTMLElement>(".app-section");
     if (!svg || !section) return;
 
-    // strækker SVG'en som før (svarer til object-fit: fill)
-    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
 
     const vb = svg.viewBox.baseVal;
     const pixels: Pixel[] = [];
