@@ -1,0 +1,136 @@
+---
+---
+
+<button class="burger" type="button" data-burger>
+  <span class="bar"></span>
+  <span class="bar"></span>
+  <span class="bar"></span>
+</button>
+
+<nav class="menu-panel" data-menu>
+  <slot />
+</nav>
+
+<style>
+  /* BURGER */
+  .burger {
+    display: grid;
+    align-content: center;
+    gap: 6px;
+    width: 48px;
+    height: 48px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-violet-500);
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .bar {
+    display: block;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--color-base-white);
+    transition:
+      transform 0.3s ease,
+      opacity 0.2s ease;
+  }
+
+  .burger.is-open .bar:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+  }
+  .burger.is-open .bar:nth-child(2) {
+    opacity: 0;
+  }
+  .burger.is-open .bar:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+  }
+
+  .burger:focus-visible {
+    outline: 3px solid var(--color-violet-200);
+    outline-offset: 3px;
+  }
+
+  /* PANEL */
+  .menu-panel {
+    position: fixed;
+    inset: 0;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 100%;
+    padding: 120px var(--space-16) var(--space-32);
+    overflow-y: auto;
+    background: var(--color-gradient-violet300);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transform: translateX(-100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.35s;
+  }
+
+  .menu-panel.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s;
+  }
+
+  .menu-panel :global(ul) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .menu-panel :global(a) {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-panel,
+    .menu-panel.is-open,
+    .bar {
+      transition: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .burger,
+    .menu-panel {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const burger = document.querySelector<HTMLButtonElement>("[data-burger]");
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+
+  function setOpen(open: boolean) {
+    burger?.classList.toggle("is-open", open);
+    menu?.classList.toggle("is-open", open);
+    document.body.style.overflow = open ? "hidden" : "";
+    document.dispatchEvent(new CustomEvent("menu-toggle", { detail: { open } }));
+  }
+
+  burger?.addEventListener("click", () => {
+    setOpen(!menu?.classList.contains("is-open"));
+  });
+
+  menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setOpen(false);
+  });
+
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => {
+    if (e.matches) setOpen(false);
+  });
+</script>

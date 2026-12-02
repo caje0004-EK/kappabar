@@ -41,7 +41,10 @@ const { variant = "primary", size = "large", href } = Astro.props;
   .label {
     position: relative;
     z-index: 2;
-    display: block;
+    display: flex;
+    align-items: center; /* lodret midte */
+    justify-content: center; /* vandret midte */
+    text-align: center; /* hvis teksten brydes over flere linjer */
     border-radius: 999px;
     transition: 0.25s;
   }
