@@ -4,20 +4,16 @@ import NewsletterForm from "./NewsletterForm.astro";
 import SocialCard from "./SocialCard.astro";
 ---
 
-<section class="newsletter" aria-labelledby="newsletter-title">
+<section class="newsletter container" aria-labelledby="newsletter-title">
   <div class="newsletter__inner">
     <header class="newsletter__header">
-      <p>FØLG MED I</p>
+      <p class="display-sm">FØLG MED I</p>
       <h1 id="newsletter-title">OPDATERINGER</h1>
     </header>
 
     <div class="newsletter__content">
       <div class="newsletter__signup">
-        <h2>
-          TILMELD
-          <br />
-          NYHEDSBREV
-        </h2>
+        <h2>TILMELD NYHEDSBREV</h2>
         <p class="newsletter__description">Tilmeld dig KAPPA BARs nyhedsbrev, og få de seneste nyheder direkte i din indbakke. Vi holder dig opdateret om kommende events, gode tilbud, nye spiloplevelser og alt det, der sker hos KAPPA BAR.</p>
 
         <NewsletterForm />
@@ -108,11 +104,12 @@ import SocialCard from "./SocialCard.astro";
 <style>
   .newsletter {
     min-height: 100vh;
-    padding: clamp(3rem, 8vw, 7.5rem) var(--space-24);
+    margin: clamp(3rem, 8vw, 7.5rem) var(--space-24);
     margin-bottom: var(--space-40);
     /* overflow: hidden; */
     background: var(--color-base-black);
     color: var(--color-base-white);
+    place-self: center;
   }
 
   .newsletter__inner {
@@ -127,8 +124,8 @@ import SocialCard from "./SocialCard.astro";
 
   .newsletter__header p {
     margin: 0;
-    font-family: var(--font-family-regular);
-    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    /* font-family: var(--font-family-regular); */
+    /* font-size: clamp(1.5rem, 3vw, 2.5rem); */
     line-height: 1.1;
   }
 

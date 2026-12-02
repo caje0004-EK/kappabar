@@ -1,3 +1,7 @@
+---
+import Button from "./buttons.astro";
+---
+
 <form class="newsletter__form" method="post">
   <label class="newsletter__field">
     <span class="visually-hidden">Fornavn</span>
@@ -6,18 +10,16 @@
 
   <label class="newsletter__field">
     <span class="visually-hidden">E-mail</span>
-    <input name="email" type="email" autocomplete="email" placeholder="E-Mail" required />
+    <input name="email" type="email" autocomplete="email" placeholder="E-mail" required />
   </label>
 
   <label class="newsletter__consent">
     <input name="consent" type="checkbox" required />
-    <span>
-      Jeg accepterer
-      <a href="/vilkar-og-betingelser">vilkår og betingelser</a>
-    </span>
+    <span>Jeg accepterer</span>
+    <a href="/vilkar-og-betingelser">vilkår og betingelser</a>
   </label>
 
-  <button type="button">TILMELD</button>
+  <Button>Tilmeld</Button>
 </form>
 
 <style>
@@ -63,7 +65,7 @@
     outline-offset: 2px;
   }
 
-  .newsletter__field input:focus-visible {
+  .newsletter__field input:hover {
     outline: 3px solid var(--color-violet-300);
     outline-offset: 2px;
   }
@@ -82,9 +84,17 @@
     accent-color: var(--color-violet-500);
   }
 
+  .newsletter__consent input:hover {
+    outline: 1px solid var(--color-violet-300);
+  }
+
   .newsletter__consent a {
     text-decoration: underline;
     text-underline-offset: 0.15em;
+  }
+
+  .newsletter__consent span {
+    margin: 0 -0.8ch;
   }
 
   .newsletter__form button {
@@ -103,14 +113,10 @@
       color 180ms ease;
   }
 
-  .newsletter__form button:hover {
-    background: var(--color-base-white);
-    color: var(--color-violet-500);
-  }
-
-  .newsletter__form button:focus-visible {
-    outline: 3px solid var(--color-violet-200);
-    outline-offset: 4px;
+  .newsletter__form :global(.btn) {
+    display: block;
+    width: 100%;
+    max-width: 12rem;
   }
 
   @media (max-width: 700px) {
@@ -132,12 +138,6 @@
     .newsletter__consent input {
       width: 1.4rem;
       height: 1.4rem;
-    }
-
-    .newsletter__form button {
-      width: 100%;
-      min-height: 3.25rem;
-      font-size: 1.35rem;
     }
   }
 </style>
